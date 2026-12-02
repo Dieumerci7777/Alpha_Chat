@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Alphagram — Settings</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
 <script>window.ALPHA_NO_APPEARANCE_BUTTON=true;</script>
 <script src="alpha-common.js"></script>
 <style>
@@ -496,7 +496,8 @@ $("#avatar").addEventListener("click", () => $("#avatarInput").click());
 $("#avatarInput").addEventListener("change", async e => {
   const f = e.target.files[0]; if(!f) return;
   try {
-    const fd = new FormData(); fd.append("file", f);
+    const small = await AlphaCommon.compressImage(f, 512, 0.75);
+    const fd = new FormData(); fd.append("file", small, small === f ? f.name : "avatar.jpg");
     const r = await fetch(API + "/upload", { method: "POST", body: fd }); const d = await r.json();
     if(!r.ok) throw new Error(d.error || "Upload failed");
     await api("/profile", { method: "PUT", body: JSON.stringify({ avatar_url: d.url }) });
