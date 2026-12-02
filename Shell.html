@@ -567,8 +567,9 @@
   let pollTimer = null, polling = false;
 
   function nextDelay() {
-    if (callState === 'ringing-in' || callInProgress) return 3000;
-    return document.hidden ? 10000 : 4000;
+    if (callState === 'ringing-in') return 3000;
+    if (callInProgress) return 5000;
+    return document.hidden ? 12000 : 5000;
   }
 
   async function pollOnce() {
