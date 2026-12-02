@@ -456,7 +456,7 @@
     if (window.ALPHA_USE_SHELL === true && !/\/shell(\.html)?$/.test(path)) return;
 
     var API = 'https://alpha-auth.murwanashyakadieumerci540.workers.dev';
-    var RING_MS = 30000, STALE_MS = 35000, POLL_MS = 2500;
+    var RING_MS = 30000, STALE_MS = 35000, POLL_MS = 5000, HIDDEN_POLL_MS = 12000;
     var seen = new Set();
     var cur = null, ringTimer = null, ringStop = null, polling = false, users = null;
     var origTitle = document.title, titleT = null, notif = null;
@@ -700,7 +700,12 @@
             });
         }).catch(function () {}).then(function () { polling = false; });
     }
-    setInterval(poll, POLL_MS);
+    function loop() {
+        var c = navigator.connection || {};
+        var slow = document.hidden || c.saveData || /2g$/.test(c.effectiveType || '');
+        setTimeout(function () { if (navigator.onLine !== false) poll(); loop(); }, slow ? HIDDEN_POLL_MS : POLL_MS);
+    }
+    loop();
     document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
     window.addEventListener('online', poll);
     window.addEventListener('focus', poll);
