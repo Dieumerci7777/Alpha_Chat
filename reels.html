@@ -335,7 +335,7 @@ const API = 'https://alpha-auth.murwanashyakadieumerci540.workers.dev';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const feed = $('#feed');
-const MAX_UPLOAD = 100 * 1024 * 1024;
+const MAX_UPLOAD = 50 * 1024 * 1024;
 
 let reels = [], active = null, tab = 'foryou', observer = null;
 let soundOn = false, autoNext = false, speed = 1;
@@ -786,8 +786,13 @@ function resetUpload() {
 document.addEventListener('click', (e) => { if (e.target.closest('[data-create]')) openUpload(); });
 drop.onclick = () => fileIn.click();
 fileIn.onchange = () => {
-  const f = fileIn.files[0]; if (!f) return;
-  if (f.size > MAX_UPLOAD) { toast('Video is larger than 100 MB'); fileIn.value = ''; return; }
+  const f0 = fileIn.files[0]; if (!f0) return;
+  if (f0.size > MAX_UPLOAD) { toast('Video is larger than 50 MB'); fileIn.value = ''; return; }
+  // Phones often send an empty or unusual type; the server only accepts these three
+  const ext = (f0.name.split('.').pop() || '').toLowerCase();
+  const type = (f0.type || { mp4: 'video/mp4', m4v: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime' }[ext] || '').split(';')[0];
+  if (!['video/mp4', 'video/webm', 'video/quicktime'].includes(type)) { toast('Please choose an MP4, WebM or MOV video'); fileIn.value = ''; return; }
+  const f = new File([f0], f0.name, { type });
   picked = f; drop.classList.add('has'); drop.innerHTML = '<i class="fa-solid fa-circle-check"></i> ' + esc(f.name); post.disabled = false;
 };
 $('#upCancel').onclick = () => { closeSheets(); resetUpload(); };
@@ -799,9 +804,9 @@ function uploadFile(file) {
     x.upload.onprogress = (e) => { if (e.lengthComputable) $('i', bar).style.width = (e.loaded / e.total * 100) + '%'; };
     x.onload = () => {
       let d = {}; try { d = JSON.parse(x.responseText); } catch {}
-      x.status >= 200 && x.status < 300 && d.url ? ok(d.url) : no(new Error(d.error || 'Upload failed'));
+      x.status >= 200 && x.status < 300 && d.url ? ok(d.url) : no(new Error((d.error || 'Upload failed') + ' (' + x.status + ')'));
     };
-    x.onerror = () => no(new Error('Network error'));
+    x.onerror = () => no(new Error('Blocked or too large: check ALLOWED_ORIGINS and file size'));
     const fd = new FormData(); fd.append('file', file); x.send(fd);
   });
 }
