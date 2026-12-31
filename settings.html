@@ -558,5 +558,31 @@ $("#mSave").addEventListener("click", async () => {
 applyTextSize(ls("alpha_textsize", "16"));
 renderNav(); renderAll(); loadMe(); loadSettings();
 </script>
+<style id="ig-skin">
+@import url('https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap');
+html:root{--bg:#fff;--card:#fff;--surface:#efefef;--surface-raised:#fff;--surface-hover:#f7f7f7;--border:#dbdbdb;--border-light:#dbdbdb;--text:#000;--text-primary:#000;--text-secondary:#737373;--text-muted:#8e8e8e;--muted:#8e8e8e;
+--primary:#0095f6;--primary-light:#0095f6;--primary-dark:#1877f2;--primary-l:#efefef;--primary-bg:#efefef;--primary-bg-hover:#e4e4e4;--on-primary:#fff;--alpha:#0095f6;
+--pane:#fff;--sf2:#efefef;--ln:#dbdbdb;--tx:#000;--mu:#737373;--primary-a08:#0095f614;--primary-a16:#0095f629;--primary-a35:#0095f659;
+--ag-primary:#0095f6;--ag-primary-hover:#1877f2;--ag-on-primary:#fff;--ag-bg:#fff;--ag-surface:#fff;--ag-surface-2:#f7f7f7;--ag-surface-3:#e4e4e4;--ag-text:#000;--ag-text-2:#737373;--ag-text-3:#8e8e8e;--ag-line:#dbdbdb;
+--shadow:none;--shadow-sm:none;--shadow-md:none;--gradient-primary:linear-gradient(#0095f6,#0095f6);--ring:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+html[data-theme=dark]:root,html.dark:root,html:root body.dark{--bg:#000;--card:#000;--surface:#262626;--surface-raised:#121212;--surface-hover:#121212;--border:#262626;--border-light:#262626;--text:#f5f5f5;--text-primary:#f5f5f5;--text-secondary:#a8a8a8;--primary-l:#262626;--primary-bg:#262626;--primary-bg-hover:#363636;--pane:#000;--sf2:#262626;--ln:#262626;--tx:#f5f5f5;--mu:#a8a8a8;--ag-bg:#000;--ag-surface:#000;--ag-surface-2:#121212;--ag-surface-3:#363636;--ag-text:#f5f5f5;--ag-text-2:#a8a8a8;--ag-line:#262626}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif!important;background:var(--bg)!important;color:var(--text)}
+.wordmark,.wm,.brand-name{font-family:'Grand Hotel',cursive!important;font-weight:400!important;font-size:1.9rem!important;letter-spacing:0!important}
+.wordmark i,.brand .logo,.brand-tag{display:none!important}
+.sidebar{border-right:1px solid var(--border);padding:24px 12px}
+.nav button{font-weight:400;font-size:1rem;color:var(--text);padding:12px;border-radius:8px;gap:16px}
+.nav button i{font-size:1.35rem;width:26px}
+.nav button.active{background:none;color:var(--text);font-weight:700}
+.nav button:hover{background:var(--surface-hover)}
+.topbar h1{font-size:1.25rem}
+.btn{border-radius:8px}.btn.primary,.btn.pri{background:#0095f6;color:#fff}.btn.primary:hover,.btn.pri:hover{background:#1877f2;filter:none}
+.me{background:var(--surface);border:0;border-radius:20px}
+.me-av{box-shadow:0 0 0 2px var(--bg),0 0 0 4px #dbdbdb}
+.group{border:0;border-radius:0;background:none}
+.row{padding:14px 4px}.row+.row{border:0}.row .ic{background:none;color:var(--text);font-size:1.2rem}.row .nm{font-weight:400}
+.rail button,.rail button.active{border:0;box-shadow:none;color:var(--text);font-weight:400}.rail button.active{background:var(--surface);font-weight:600}
+.search input{border:0;border-radius:8px;background:var(--surface)}
+.tg.on{background:#0095f6}
+</style>
 </body>
 </html>
