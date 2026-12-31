@@ -1,0 +1,84 @@
+/* Alphagram photo-first layout. Load AFTER home.css and alphagram.css. */
+body.ig{--primary:var(--ag-primary,#0f766e);--bg:var(--surface);--ig-accent:var(--ag-primary,#0f766e);--ig-line:var(--border)}
+
+/* ---- shell ---- */
+body.ig .app{grid-template-columns:240px minmax(0,1fr) 300px;gap:0;padding:0;width:100%;max-width:1360px;height:100dvh}
+body.ig .left,body.ig .right{background:var(--surface);border:0;border-radius:0;box-shadow:none;height:100dvh}
+body.ig .left{border-right:1px solid var(--ig-line)}
+body.ig .right{padding:28px 20px}
+body.ig .right .panel{background:none;border:0;box-shadow:none;padding:0;margin-bottom:26px}
+body.ig .center{height:100dvh;padding:0 0 40px;scrollbar-width:none}
+body.ig .center>*{max-width:470px;margin-left:auto;margin-right:auto}
+body.ig .nav button{border:0;font-size:15px;min-height:48px}
+body.ig .nav button.active{background:none;color:var(--text-primary);font-weight:800}
+body.ig .nav-icon,body.ig .nav button.active .nav-icon{background:none;font-size:20px}
+@media(max-width:1200px){body.ig .app{grid-template-columns:220px minmax(0,1fr)}}
+
+/* ---- top bar ---- */
+body.ig .top{background:var(--surface);border:0;border-bottom:1px solid var(--ig-line);border-radius:0;box-shadow:none;margin-bottom:0;padding:6px 12px;min-height:56px;backdrop-filter:none}
+body.ig .top-icon-wrap,body.ig .top-sub{display:none}
+body.ig .top-title{font-size:23px;font-weight:800;letter-spacing:-.04em;background:none;-webkit-text-fill-color:var(--text-primary);color:var(--text-primary)}
+body.ig .circle-btn{border:0;background:none;font-size:20px;color:var(--text-primary)}
+
+/* ---- stories ---- */
+body.ig .people{gap:12px;padding:14px 12px;margin-bottom:0;border-bottom:1px solid var(--ig-line)}
+body.ig .person,body.ig .person.you{min-width:74px;width:74px}
+body.ig .person-avatar{width:70px;height:70px;padding:3px;box-shadow:none;border:0;outline:0;background:conic-gradient(from 200deg,var(--ig-accent),#5eead4,#a7f3d0,var(--ig-accent))}
+body.ig .person-avatar img,body.ig .person-avatar span{border:3px solid var(--surface);object-fit:cover}
+body.ig .person.you .person-avatar{background:var(--ig-line)}
+body.ig .person-name{font-size:11.5px;font-weight:400;color:var(--text-primary)}
+
+/* ---- tabs + composer ---- */
+body.ig .feed-control{position:static;border:0;border-bottom:1px solid var(--ig-line);border-radius:0;background:none;box-shadow:none;margin-top:0;margin-bottom:0;padding:0}
+body.ig .tabs{padding:0;gap:0}
+body.ig .tabs button{flex:1;border-radius:0;min-height:44px;border-bottom:2px solid transparent;background:none}
+body.ig .tabs button.active{color:var(--text-primary);border-bottom-color:var(--text-primary);background:none}
+body.ig .composer{border:0;border-bottom:1px solid var(--ig-line);border-radius:0;box-shadow:none;margin-bottom:0;padding:12px}
+body.ig .compose-avatar{border-radius:50%}
+
+/* ---- posts ---- */
+.ig-post{border-bottom:1px solid var(--ig-line);padding-bottom:12px;background:var(--surface)}
+.ig-head{display:flex;align-items:center;gap:10px;padding:10px 12px}
+body.ig .ig-head .avatar{border-radius:50%}
+.ig-who{flex:1;min-width:0;font-size:13.5px;line-height:1.3}
+.ig-who b{font-weight:700}
+.ig-who span{color:var(--text-muted)}
+.ig-who small{display:block;font-size:11.5px;color:var(--text-muted)}
+body.ig .ig-post .follow{border:0;font-size:13px;padding:4px 6px}
+body.ig .ig-post .more{border:0;background:none}
+.ig-media{position:relative;user-select:none}
+body.ig .ig-media .feature-image{border-radius:0;box-shadow:none}
+body.ig .ig-media .media-tile{aspect-ratio:4/5;min-height:0;max-height:none}
+.ig-burst{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#fff;font-size:92px;opacity:0;filter:drop-shadow(0 4px 18px rgba(0,0,0,.35))}
+.ig-burst.go{animation:igPop .9s ease}
+@keyframes igPop{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.15)}35%,75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.ig-actions{display:flex;align-items:center;padding:6px 6px 0;gap:2px}
+.ig-actions button{width:40px;height:40px;font-size:22px;color:var(--text-primary);display:grid;place-items:center;transition:transform .15s}
+.ig-actions button:active{transform:scale(.82)}
+.ig-actions .like.on{color:#e11d48}
+.ig-actions .save{margin-left:auto}
+.ig-line{padding:2px 14px;font-size:13.5px;line-height:1.5;overflow-wrap:anywhere}
+.ig-likes{font-weight:700}
+.ig-line .tag{color:var(--ig-accent)}
+.ig-text-only{padding:6px 14px 2px;font-size:17px;line-height:1.6;overflow-wrap:anywhere}
+.ig-muted{color:var(--text-muted);font-size:13px;cursor:pointer}
+.ig-time{color:var(--text-muted);font-size:11px;text-transform:uppercase;letter-spacing:.03em;padding:4px 14px 0}
+body.ig .ig-post .poll-block,body.ig .ig-post .quoted-post{margin:4px 12px 6px}
+.ig-comments{display:none;max-height:300px;overflow-y:auto;padding:4px 14px}
+.ig-post.open .ig-comments{display:block}
+.ig-add{display:flex;align-items:center;gap:8px;padding:6px 14px 0}
+body.ig .ig-add .comment-input{border:0;padding:6px 0;border-radius:0;background:none;box-shadow:none}
+.ig-add button{color:var(--ig-accent);font-weight:700;font-size:13px}
+.ig-add button:disabled{opacity:.4}
+
+/* ---- phone tab bar: your own .mobile-nav, icons only ---- */
+@media(max-width:760px){
+  body.ig .app{display:block;padding:0}
+  body.ig .left,body.ig .right{display:none}
+  body.ig .center{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  body.ig .center>*{max-width:100%}
+  body.ig .mobile-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:900;height:auto;justify-content:space-around;align-items:center;margin:0;background:var(--surface);border:0;border-top:1px solid var(--ig-line);border-radius:0;box-shadow:none;padding:4px 0 calc(4px + env(safe-area-inset-bottom))}
+  body.ig .mobile-nav button{flex:1;height:46px;display:grid;place-items:center;font-size:0;background:none;color:var(--text-primary)}
+  body.ig .mobile-nav button.active{color:var(--ig-accent);background:none}
+  body.ig .mobile-nav-icon,body.ig .mobile-nav-icon i{font-size:22px}
+}
