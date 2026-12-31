@@ -20,6 +20,7 @@
   ];
   // A small, curated set: six accents that all pass contrast on white and on dark.
   var ACCENTS = [
+    { id: 'insta',  label: 'Blue',   color: '#0077d6' },
     { id: 'teal',   label: 'Teal',   color: '#0f766e' },
     { id: 'indigo', label: 'Indigo', color: '#4f46e5' },
     { id: 'ocean',  label: 'Ocean',  color: '#0369a1' },
