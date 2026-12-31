@@ -172,7 +172,7 @@ function initials(n) { return (n || '?').split(' ').map(w => w[0] || '').join(''
 function gradClassFor(uid) { let h = 0; for (const c of String(uid || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return AV_CLASSES[h % AV_CLASSES.length]; }
 function avatarHTML(uid, sizePx = 38, fontPx = 12) {
   const u = allUsers[uid] || {};
-  if (u.avatar_url) return `<div class="avatar" style="width:${sizePx}px;height:${sizePx}px;font-size:${fontPx}px;"><img src="${escapeHtml(u.avatar_url)}" alt="" loading="lazy" decoding="async"></div>`;
+  if (u.avatar_url) return `<div class="avatar" style="width:${sizePx}px;height:${sizePx}px;font-size:${fontPx}px;"><img src="${escapeHtml(u.avatar_url)}" alt="" decoding="async"></div>`;
   return `<div class="avatar ${gradClassFor(uid)}" style="width:${sizePx}px;height:${sizePx}px;font-size:${fontPx}px;">${escapeHtml(initials(u.display_name || '?'))}</div>`;
 }
 function linkify(t) {
@@ -246,14 +246,27 @@ window.quickReact = async function (postId) {
 };
 
 // ---------- Users ----------
+const USERS_CACHE = 'alpha_users_cache';
+// Your own picture follows the user list, in case the saved login is out of date
+function syncMyAvatar() {
+  const me = allUsers[CU?.id];
+  if (me && 'avatar_url' in me) UP.avatar_url = me.avatar_url;
+}
 let usersRequest = null;
 async function loadUsers() {
   if (usersRequest) return usersRequest;
   usersRequest = (async () => {
     try {
       const data = await cfApi('/users');
-      (data || []).forEach(u => allUsers[u.email] = u);
+      const before = JSON.stringify(allUsers);
+      allUsers = {};
+      (data || []).forEach(u => allUsers[u.email] = { email: u.email, display_name: u.display_name, avatar_url: u.avatar_url, bio: u.bio });
+      saveJSON(USERS_CACHE, allUsers);
+      syncMyAvatar();
       renderOnlineList(); renderFollowList(); updateMeMini();
+      // Posts may have been drawn before the pictures arrived, so draw them again
+      const typing = [...document.querySelectorAll('.comment-input')].some(i => i.value);
+      if (allPosts.length && !typing && JSON.stringify(allUsers) !== before) renderPosts(applyCurrentFilters());
       loadStories();            // not awaited: stories no longer block the feed
       return allUsers;
     } catch (e) { console.warn('Load users error:', e); return allUsers; }
@@ -896,7 +909,7 @@ window.goIndexBack = function () { if (history.length > 1) history.back(); else 
 window.openMobileMenu = () => document.getElementById('mobile-menu-overlay').classList.add('show');
 window.closeMobileMenu = () => document.getElementById('mobile-menu-overlay').classList.remove('show');
 window.doLogout = function () {
-  if (confirm('Sign out?')) { localStorage.removeItem('alpha_token'); localStorage.removeItem('alpha_user'); window.location.href = 'login.html'; }
+  if (confirm('Sign out?')) { localStorage.removeItem('alpha_token'); localStorage.removeItem('alpha_user'); localStorage.removeItem(USERS_CACHE); window.location.href = 'login.html'; }
 };
 
 // ---------- Init ----------
@@ -910,7 +923,11 @@ async function init() {
   if (!CU || !CU.id) { window.location.href = 'login.html'; return; }
 
   document.getElementById('posts-container').innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
+  // Use the pictures saved from the last visit while the fresh list loads
+  allUsers = loadJSON(USERS_CACHE, {});
+  syncMyAvatar();
   updateMeMini();
+  if (Object.keys(allUsers).length) { renderOnlineList(); renderFollowList(); }
   await Promise.allSettled([loadUsers(), loadPosts()]);
 
   const deep = new URLSearchParams(location.search).get('post');
